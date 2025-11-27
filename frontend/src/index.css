@@ -1,0 +1,447 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-50 to-blue-50 font-sans antialiased;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Modern Button System */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed select-none;
+  }
+
+  .btn-primary {
+    @apply btn bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl focus:ring-blue-500 px-6 py-3;
+  }
+
+  .btn-secondary {
+    @apply btn bg-white hover:bg-gray-50 text-gray-700 border-2 border-gray-200 hover:border-gray-300 shadow-sm hover:shadow-md focus:ring-gray-500 px-6 py-3;
+  }
+
+  .btn-success {
+    @apply btn bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-white shadow-lg hover:shadow-xl focus:ring-green-500 px-6 py-3;
+  }
+
+  .btn-danger {
+    @apply btn bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white shadow-lg hover:shadow-xl focus:ring-red-500 px-6 py-3;
+  }
+
+  .btn-warning {
+    @apply btn bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white shadow-lg hover:shadow-xl focus:ring-amber-500 px-6 py-3;
+  }
+
+  .btn-info {
+    @apply btn bg-gradient-to-r from-cyan-600 to-cyan-700 hover:from-cyan-700 hover:to-cyan-800 text-white shadow-lg hover:shadow-xl focus:ring-cyan-500 px-6 py-3;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent hover:bg-gray-100 text-gray-700 focus:ring-gray-400 px-6 py-3;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .btn-lg {
+    @apply px-8 py-4 text-lg;
+  }
+
+  .btn-xl {
+    @apply px-10 py-5 text-xl;
+  }
+
+  /* Quick Action Buttons */
+  .btn-quick-action {
+    @apply btn flex-col h-24 w-full bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-gray-100 border-2 border-gray-200 hover:border-blue-300 shadow-md hover:shadow-lg text-gray-700 hover:text-blue-700 transition-all duration-300;
+  }
+
+  .btn-quick-action:hover {
+    @apply from-gray-50 to-gray-100 border-blue-300 text-blue-700 shadow-lg;
+  }
+
+  /* Modern Input System */
+  .input-group {
+    @apply relative;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-0 focus:border-blue-500 transition-all duration-200 bg-white shadow-sm placeholder-gray-400;
+  }
+
+  .input-field:focus {
+    @apply border-blue-500 shadow-lg shadow-blue-100;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:border-red-500 shadow-red-100;
+  }
+
+  .input-success {
+    @apply border-green-300 focus:border-green-500 shadow-green-100;
+  }
+
+  .input-label {
+    @apply block text-sm font-semibold text-gray-700 mb-2;
+  }
+
+  .input-icon {
+    @apply absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5;
+  }
+
+  .input-with-icon {
+    @apply pl-10;
+  }
+
+  /* Modern Card System */
+  .card {
+    @apply bg-white rounded-2xl shadow-lg border border-gray-100 backdrop-blur-sm;
+  }
+
+  .card-modern {
+    @apply card p-6 transition-all duration-200 hover:shadow-xl;
+  }
+
+  .card-header {
+    @apply border-b border-gray-100 pb-4 mb-6;
+  }
+
+  .card-title {
+    @apply text-xl font-bold text-gray-800 flex items-center gap-3;
+  }
+
+  .card-subtitle {
+    @apply text-sm text-gray-500 mt-1;
+  }
+
+  .card-body {
+    @apply p-6;
+  }
+
+  .card-footer {
+    @apply border-t border-gray-100 pt-4 mt-6;
+  }
+
+  /* Dashboard Cards */
+  .dashboard-card {
+    @apply card-modern hover:scale-105 transform transition-all duration-300 cursor-pointer;
+  }
+
+  .dashboard-card:hover .dashboard-card-icon {
+    @apply from-blue-200 to-blue-300;
+  }
+
+  .dashboard-card-icon {
+    @apply w-12 h-12 rounded-full bg-gradient-to-br from-blue-100 to-blue-200 flex items-center justify-center text-blue-600 transition-all duration-300;
+  }
+
+  /* Stats Cards */
+  .stats-card {
+    @apply card-modern bg-gradient-to-br from-white to-gray-50;
+  }
+
+  .stats-card-value {
+    @apply text-3xl font-bold text-gray-800;
+  }
+
+  .stats-card-label {
+    @apply text-sm font-medium text-gray-600;
+  }
+
+  .stats-card-change {
+    @apply text-xs font-medium;
+  }
+
+  .stats-card-change-positive {
+    @apply stats-card-change text-green-600;
+  }
+
+  .stats-card-change-negative {
+    @apply stats-card-change text-red-600;
+  }
+
+  /* Tables */
+  .table-container {
+    @apply card overflow-hidden;
+  }
+
+  .table-modern {
+    @apply w-full text-sm text-left;
+  }
+
+  .table-header {
+    @apply bg-gradient-to-r from-gray-50 to-gray-100 border-b border-gray-200;
+  }
+
+  .table-header th {
+    @apply px-6 py-4 font-semibold text-gray-700 uppercase tracking-wider;
+  }
+
+  .table-row {
+    @apply bg-white hover:bg-gray-50 transition-colors duration-150 border-b border-gray-100;
+  }
+
+  .table-cell {
+    @apply px-6 py-4 text-gray-900;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-primary {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+
+  .badge-info {
+    @apply badge bg-cyan-100 text-cyan-800;
+  }
+
+  .badge-gray {
+    @apply badge bg-gray-100 text-gray-800;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4 backdrop-blur-sm;
+  }
+
+  .modal-content {
+    @apply bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-screen overflow-y-auto;
+  }
+
+  .modal-header {
+    @apply px-6 py-4 border-b border-gray-200 bg-gray-50 rounded-t-2xl;
+  }
+
+  .modal-body {
+    @apply p-6;
+  }
+
+  .modal-footer {
+    @apply px-6 py-4 border-t border-gray-200 bg-gray-50 rounded-b-2xl flex justify-end gap-3;
+  }
+
+  /* Navigation */
+  .nav-modern {
+    @apply bg-white shadow-lg border-b border-gray-200 backdrop-blur-md;
+  }
+
+  .nav-item {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 hover:bg-gray-100 text-gray-700 hover:text-blue-600;
+  }
+
+  .nav-item-active {
+    @apply nav-item bg-blue-100 text-blue-700 font-semibold;
+  }
+
+  /* Search */
+  .search-container {
+    @apply relative;
+  }
+
+  .search-input {
+    @apply input-field pr-12 bg-gray-50 border-gray-200 focus:bg-white;
+  }
+
+  .search-icon {
+    @apply absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5;
+  }
+
+  /* POS Interface */
+  .pos-container {
+    @apply min-h-screen bg-gradient-to-br from-gray-50 to-blue-50;
+  }
+
+  .pos-sidebar {
+    @apply w-80 bg-white shadow-xl border-r border-gray-200 flex flex-col;
+  }
+
+  .pos-main {
+    @apply flex-1 p-6;
+  }
+
+  .pos-product-grid {
+    @apply grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4;
+  }
+
+  .pos-product-card {
+    @apply card p-4 cursor-pointer hover:shadow-lg transition-all duration-200 hover:scale-105;
+  }
+
+  .pos-cart-item {
+    @apply flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors duration-150;
+  }
+
+  /* Scanner Interface */
+  .scanner-container {
+    @apply relative bg-black rounded-xl overflow-hidden;
+  }
+
+  .scanner-overlay {
+    @apply absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center;
+  }
+
+  .scanner-viewfinder {
+    @apply w-64 h-64 border-4 border-white rounded-xl relative;
+  }
+
+  .scanner-corner {
+    @apply absolute w-8 h-8 border-white;
+  }
+
+  /* Loading States */
+  .loading-spinner {
+    @apply inline-block w-6 h-6 border-2 border-gray-300 border-t-blue-600 rounded-full animate-spin;
+  }
+
+  .loading-skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply p-4 rounded-xl border-l-4 shadow-sm;
+  }
+
+  .alert-info {
+    @apply alert bg-blue-50 border-blue-400 text-blue-800;
+  }
+
+  .alert-success {
+    @apply alert bg-green-50 border-green-400 text-green-800;
+  }
+
+  .alert-warning {
+    @apply alert bg-yellow-50 border-yellow-400 text-yellow-800;
+  }
+
+  .alert-error {
+    @apply alert bg-red-50 border-red-400 text-red-800;
+  }
+
+  /* Responsive Grid System */
+  .grid-responsive {
+    @apply grid gap-6;
+  }
+
+  .grid-1 { @apply grid-cols-1; }
+  .grid-2 { @apply grid-cols-1 md:grid-cols-2; }
+  .grid-3 { @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3; }
+  .grid-4 { @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4; }
+  .grid-5 { @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5; }
+  .grid-6 { @apply grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6; }
+
+  /* Animation Classes */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.3s ease-out;
+  }
+
+  .animate-bounce-in {
+    animation: bounceIn 0.5s ease-out;
+  }
+
+  /* Custom Scrollbar */
+  .scrollbar-modern::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+  }
+
+  .scrollbar-modern::-webkit-scrollbar-thumb {
+    @apply bg-gray-400 rounded-full hover:bg-gray-500;
+  }
+
+  /* Print Styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      @apply bg-white text-black;
+    }
+
+    .print-page {
+      page-break-after: always;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+  .mobile-full {
+    @apply w-full;
+  }
+
+  .mobile-hidden {
+    @apply hidden;
+  }
+
+  .mobile-stack {
+    @apply flex-col;
+  }
+
+  .mobile-text-sm {
+    @apply text-sm;
+  }
+}

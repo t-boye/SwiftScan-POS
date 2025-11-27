@@ -1,0 +1,8 @@
+  Admin Login:
+  - Email: admin@swiftscan.com
+  - Password: admin123
+
+  Cashier Logins:
+  - Name: john_cashier | Secret Phrase: apple-tree-123
+  - Name: jane_cashier | Secret Phrase: blue-moon-456
+  - Name: mike_cashier | Secret Phrase: green-star-789
